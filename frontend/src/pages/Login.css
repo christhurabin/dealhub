@@ -1,0 +1,706 @@
+/* ============================================
+   LOGIN PAGE - SPLIT PANEL DESIGN
+   ============================================ */
+
+/* Main Layout */
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  position: relative;
+  overflow: hidden;
+  margin-top: -80px; /* Offset navbar height */
+  padding-top: 80px;
+}
+
+/* Floating Particles Background */
+.login-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.particle {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.3;
+  animation: particleFloat 15s ease-in-out infinite;
+}
+
+@keyframes particleFloat {
+  0%, 100% { 
+    transform: translateY(0) translateX(0); 
+    opacity: 0.3;
+  }
+  25% { 
+    transform: translateY(-100px) translateX(50px); 
+    opacity: 0.6;
+  }
+  50% { 
+    transform: translateY(-50px) translateX(-30px); 
+    opacity: 0.4;
+  }
+  75% { 
+    transform: translateY(-150px) translateX(20px); 
+    opacity: 0.5;
+  }
+}
+
+/* Left Panel - Branding */
+.login-brand-panel {
+  flex: 1;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16162a 50%, #0f0f1a 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px;
+  position: relative;
+  overflow: hidden;
+}
+
+.brand-panel-content {
+  position: relative;
+  z-index: 2;
+  max-width: 480px;
+  text-align: center;
+}
+
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 40px;
+  animation: logoSlide 0.8s ease forwards;
+}
+
+@keyframes logoSlide {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.brand-logo .logo-icon {
+  width: 56px;
+  height: 56px;
+  background: linear-gradient(135deg, #ff6b6b, #4ecdc4);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  box-shadow: 0 8px 30px rgba(255, 107, 107, 0.4);
+  animation: logoPulse 3s ease-in-out infinite;
+}
+
+@keyframes logoPulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 8px 30px rgba(255, 107, 107, 0.4); }
+  50% { transform: scale(1.05); box-shadow: 0 12px 40px rgba(255, 107, 107, 0.6); }
+}
+
+.brand-logo .logo-text {
+  font-size: 2.2rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #ff6b6b, #4ecdc4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.brand-title {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 800;
+  margin-bottom: 20px;
+  background: linear-gradient(135deg, #ffffff 0%, rgba(255,255,255,0.85) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: titleFade 0.8s ease 0.2s forwards;
+  opacity: 0;
+}
+
+@keyframes titleFade {
+  to { opacity: 1; }
+}
+
+.brand-subtitle {
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.65);
+  line-height: 1.7;
+  margin-bottom: 50px;
+  animation: textFade 0.8s ease 0.4s forwards;
+  opacity: 0;
+}
+
+@keyframes textFade {
+  to { opacity: 1; }
+}
+
+/* Floating Animated Icons */
+.floating-icons {
+  position: relative;
+  height: 120px;
+  margin-bottom: 50px;
+}
+
+.float-icon {
+  position: absolute;
+  font-size: 2.2rem;
+  animation: floatAround 6s ease-in-out infinite;
+  filter: drop-shadow(0 4px 15px rgba(0,0,0,0.3));
+}
+
+.icon-1 { top: 0; left: 50%; transform: translateX(-50%); animation-delay: 0s; }
+.icon-2 { top: 20%; left: 15%; animation-delay: -1s; }
+.icon-3 { top: 20%; right: 15%; animation-delay: -2s; }
+.icon-4 { bottom: 10%; left: 25%; animation-delay: -3s; }
+.icon-5 { bottom: 10%; right: 25%; animation-delay: -4s; }
+
+@keyframes floatAround {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-15px) rotate(5deg); }
+  50% { transform: translateY(-8px) rotate(-3deg); }
+  75% { transform: translateY(-20px) rotate(3deg); }
+}
+
+/* Stats Preview */
+.brand-stats {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  animation: statsFade 0.8s ease 0.6s forwards;
+  opacity: 0;
+}
+
+@keyframes statsFade {
+  to { opacity: 1; }
+}
+
+.stat-box {
+  text-align: center;
+}
+
+.stat-box .stat-value {
+  display: block;
+  font-size: 1.8rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #ff6b6b, #ffe66d);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 4px;
+}
+
+.stat-box .stat-label {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* Decorative Circles */
+.brand-decorations {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.decor-circle {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 107, 107, 0.1);
+}
+
+.decor-1 {
+  width: 400px;
+  height: 400px;
+  top: -100px;
+  right: -100px;
+  animation: decorRotate 30s linear infinite;
+}
+
+.decor-2 {
+  width: 300px;
+  height: 300px;
+  bottom: -50px;
+  left: -50px;
+  border-color: rgba(78, 205, 196, 0.1);
+  animation: decorRotate 25s linear infinite reverse;
+}
+
+.decor-3 {
+  width: 200px;
+  height: 200px;
+  top: 50%;
+  left: 30%;
+  transform: translateY(-50%);
+  border-color: rgba(255, 230, 109, 0.1);
+  animation: decorPulse 4s ease-in-out infinite;
+}
+
+@keyframes decorRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes decorPulse {
+  0%, 100% { transform: translateY(-50%) scale(1); opacity: 0.5; }
+  50% { transform: translateY(-50%) scale(1.1); opacity: 0.8; }
+}
+
+/* Right Panel - Login Form */
+.login-form-panel {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 40px;
+  position: relative;
+  z-index: 1;
+  background: rgba(10, 10, 15, 0.5);
+}
+
+.form-panel-container {
+  width: 100%;
+  max-width: 440px;
+  animation: formSlide 0.6s ease forwards;
+}
+
+@keyframes formSlide {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.login-form-panel .login-header {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.login-form-panel .login-header h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  background: linear-gradient(135deg, #ffffff, rgba(255,255,255,0.9));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.login-form-panel .login-header p {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 1rem;
+}
+
+/* User Type Selector - Card Style */
+.user-type-selector {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 32px;
+  position: relative;
+}
+
+.type-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 20px 16px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.type-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.type-btn.buyer-btn::before {
+  background: linear-gradient(135deg, rgba(78, 205, 196, 0.2), rgba(59, 130, 246, 0.1));
+}
+
+.type-btn.seller-btn::before {
+  background: linear-gradient(135deg, rgba(255, 107, 107, 0.2), rgba(168, 85, 247, 0.1));
+}
+
+.type-btn:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+.type-btn:hover::before {
+  opacity: 1;
+}
+
+.type-btn.active {
+  border-color: transparent;
+}
+
+.buyer-btn.active {
+  background: linear-gradient(135deg, rgba(78, 205, 196, 0.25), rgba(59, 130, 246, 0.15));
+  border-color: rgba(78, 205, 196, 0.5);
+  box-shadow: 0 8px 30px rgba(78, 205, 196, 0.3);
+}
+
+.seller-btn.active {
+  background: linear-gradient(135deg, rgba(255, 107, 107, 0.25), rgba(168, 85, 247, 0.15));
+  border-color: rgba(255, 107, 107, 0.5);
+  box-shadow: 0 8px 30px rgba(255, 107, 107, 0.3);
+}
+
+.type-icon {
+  font-size: 1.8rem;
+  margin-bottom: 4px;
+}
+
+.type-label {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: white;
+}
+
+.type-desc {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* Form Styles */
+.login-form-panel .login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.login-form-panel .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.login-form-panel .form-group label {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.login-form-panel .input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.login-form-panel .input-icon {
+  position: absolute;
+  left: 16px;
+  font-size: 1.1rem;
+  opacity: 0.6;
+  transition: opacity 0.3s ease;
+}
+
+.login-form-panel .form-group.focused .input-icon {
+  opacity: 1;
+}
+
+.login-form-panel .input-wrapper input {
+  width: 100%;
+  padding: 16px 50px 16px 48px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  color: white;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.login-form-panel .input-wrapper input::placeholder {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.login-form-panel .input-wrapper input:focus {
+  outline: none;
+  border-color: rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 0 4px rgba(255, 107, 107, 0.15);
+}
+
+.password-toggle {
+  position: absolute;
+  right: 16px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.1rem;
+  opacity: 0.6;
+  transition: opacity 0.3s ease;
+  padding: 4px;
+}
+
+.password-toggle:hover {
+  opacity: 1;
+}
+
+/* Form Options */
+.login-form-panel .form-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.login-form-panel .checkbox-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.login-form-panel .checkbox-wrapper input {
+  display: none;
+}
+
+.login-form-panel .checkmark {
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  border-radius: 6px;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.login-form-panel .checkbox-wrapper input:checked + .checkmark {
+  background: linear-gradient(135deg, #ff6b6b, #4ecdc4);
+  border-color: transparent;
+}
+
+.login-form-panel .checkbox-wrapper input:checked + .checkmark::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-size: 0.75rem;
+  font-weight: bold;
+}
+
+.login-form-panel .forgot-link {
+  color: #4ecdc4;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.login-form-panel .forgot-link:hover {
+  color: #6ee7de;
+}
+
+/* Submit Button with Dynamic Gradient */
+.login-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 18px;
+  border: none;
+  border-radius: 14px;
+  color: white;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.login-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.login-btn.buyer {
+  background: linear-gradient(135deg, #4ecdc4, #45b7aa);
+  box-shadow: 0 8px 30px rgba(78, 205, 196, 0.4);
+}
+
+.login-btn.buyer::before {
+  background: linear-gradient(135deg, #6ee7de, #4ecdc4);
+}
+
+.login-btn.seller {
+  background: linear-gradient(135deg, #ff6b6b, #a855f7);
+  box-shadow: 0 8px 30px rgba(255, 107, 107, 0.4);
+}
+
+.login-btn.seller::before {
+  background: linear-gradient(135deg, #ff8e8e, #c084fc);
+}
+
+.login-btn:hover:not(:disabled)::before {
+  opacity: 1;
+}
+
+.login-btn:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 50px rgba(255, 107, 107, 0.5);
+}
+
+.login-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.login-btn .btn-arrow {
+  transition: transform 0.3s ease;
+}
+
+.login-btn:hover .btn-arrow {
+  transform: translateX(5px);
+}
+
+/* Loading Spinner */
+.login-btn .loading-spinner {
+  width: 24px;
+  height: 24px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Divider */
+.login-form-panel .login-divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 28px 0;
+}
+
+.login-form-panel .login-divider::before,
+.login-form-panel .login-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.login-form-panel .login-divider span {
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 0.85rem;
+}
+
+/* Social Login */
+.login-form-panel .social-login {
+  display: flex;
+  gap: 12px;
+}
+
+.login-form-panel .social-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  color: white;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.login-form-panel .social-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+/* Signup Link */
+.login-form-panel .signup-link {
+  text-align: center;
+  margin-top: 28px;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.95rem;
+}
+
+.login-form-panel .signup-link a {
+  color: #ff6b6b;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.login-form-panel .signup-link a:hover {
+  color: #ff8e8e;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .login-page {
+    flex-direction: column;
+  }
+  
+  .login-brand-panel {
+    padding: 40px;
+    min-height: 280px;
+  }
+  
+  .floating-icons {
+    display: none;
+  }
+  
+  .brand-stats {
+    gap: 24px;
+  }
+  
+  .stat-box .stat-value {
+    font-size: 1.4rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .login-brand-panel {
+    display: none;
+  }
+  
+  .login-form-panel {
+    padding: 40px 24px;
+  }
+  
+  .user-type-selector {
+    gap: 10px;
+  }
+  
+  .type-btn {
+    padding: 16px 12px;
+  }
+  
+  .type-icon {
+    font-size: 1.4rem;
+  }
+  
+  .type-label {
+    font-size: 0.85rem;
+  }
+  
+  .type-desc {
+    display: none;
+  }
+  
+  .login-form-panel .social-login {
+    flex-direction: column;
+  }
+}
+
